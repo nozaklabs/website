@@ -179,6 +179,17 @@ export function initMotion(): () => void {
   brandFold?.play();
   brand?.addEventListener("pointerenter", () => brandFold?.play(), on);
 
+  // Other turning marks (the company seal): fold in and start the N-Z loop when first seen.
+  const sealIo = new IntersectionObserver((en) => {
+    for (const e of en) {
+      if (!e.isIntersecting) continue;
+      sealIo.unobserve(e.target);
+      folds.get(e.target as SVGSVGElement)?.play();
+    }
+  });
+  observers.push(sealIo);
+  all<SVGSVGElement>(".seal svg[data-turn]").forEach((svg) => sealIo.observe(svg));
+
   const heroFig = document.getElementById("heroFig");
   const heroSvg = heroFig?.querySelector<SVGSVGElement>("svg[data-fold]") ?? null;
   const heroFold = heroSvg ? folds.get(heroSvg) : undefined;

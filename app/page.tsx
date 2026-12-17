@@ -220,7 +220,7 @@ export default function Home() {
                   </textPath>
                 </text>
               </svg>
-              <Fold id="seal" className="mk" />
+              <Fold id="seal" className="mk" turn />
             </div>
           </div>
         </div>
