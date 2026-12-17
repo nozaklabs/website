@@ -1,15 +1,13 @@
-// Company facts shown on nozaklabs.com. Same source facts as lurnialp-web's
-// lib/company.ts (owner rulings 2026-12-14 and 2026-12-16):
+// Company facts shown on nozaklabs.com (owner rulings, 14 to 17 December 2026):
 // - English name "Nozaklabs" (one word, this casing); full form "Nozaklabs LLC".
-// - Only the tax registration no. is shown. The commercial register no. is
-//   shown nowhere (owner ruling CO3, 2026-12-16): do not add it here.
+// - Only the legal name and the tax registration no. are published. The Arabic
+//   legal name, the registered address, the commercial register no. and the
+//   managers' names are shown nowhere: do not add them here.
+// - Role aliases only: no personal address is published.
 export const COMPANY = {
   name: "Nozaklabs",
   legalNameEn: "Nozaklabs LLC",
-  legalNameAr: "نوزاكلابز لتدريب الموارد البشرية (ذات مسئولية محدودة)",
   taxRegistrationNo: "101-453-841",
-  addressEn: "440 Hadayek El Mohandessin Compound, Sheikh Zayed, Giza, Egypt",
-  // Role aliases only: no personal address is published (owner, 2026-12-17).
   email: "hello@nozaklabs.com",
   partnersEmail: "partners@nozaklabs.com",
   url: "https://www.nozaklabs.com",

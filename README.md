@@ -2,12 +2,16 @@
 
 **Live at https://nozaklabs.com**
 
-Company site for Nozaklabs LLC (Sheikh Zayed, Giza), the company behind lurniALP
-(https://lurnialp.com). Presents lurniALP as its product and invites partners: schools,
-educators, software/automation/AI builds, and training.
+Company site for Nozaklabs LLC, the company behind lurniALP (https://lurnialp.com).
+The home page is about Nozaklabs; lurniALP has its own page at `/lurnialp`. It invites
+partners: schools, educators, software/automation/AI builds, and training.
 
-Company facts live in `app/company.ts`. Only the tax registration no. is published;
-never add the commercial register no. (owner ruling, 2026-12-16).
+Company facts live in `app/company.ts`. Only the legal name and the tax registration no.
+are published; never add the Arabic legal name, the registered address, the commercial
+register no. or managers' names (owner rulings, 2026-12-16 and 2026-12-17).
+
+Design: Blueprint in Paper + Ink. Nozaklabs never uses lurniALP's colours; those appear
+only on the product card and on `/lurnialp`.
 
 <!-- TODO: Update the GitHub repo "About" field to point to https://nozaklabs.com (currently shows the Vercel preview URL). Edit it at https://github.com/nozaklabs/website → ⚙ → "About". -->
 
@@ -19,8 +23,8 @@ never add the commercial register no. (owner ruling, 2026-12-16).
 |---|---|
 | Framework | Next.js (App Router) |
 | Language | TypeScript |
-| Styling | Tailwind CSS v4 — `@import "tailwindcss"` + `@theme` block, no config file |
-| Fonts | Space Grotesk (display), Inter (body), Geist Mono (mono) via `next/font/google` |
+| Styling | Plain CSS in `app/globals.css`, design tokens as custom properties (Tailwind is still installed but no longer imported) |
+| Fonts | Archivo (headings and body), IBM Plex Mono (annotations) via `next/font/google` |
 | Analytics | Vercel Analytics |
 | Contact form | Formspree (`/f/mlgvwzow`) |
 | Deploy | Vercel — auto-deploys from `main` |
@@ -47,17 +51,23 @@ npm run lint    # ESLint
 
 ```
 app/
-  layout.tsx        # Root layout — fonts, metadata, Nav, Analytics
-  page.tsx          # Single-page site (Hero, lurniALP, Work with us, Company, Contact, Footer)
+  layout.tsx        # Root layout: fonts, metadata, structured data, Nav, Footer, Motion, Analytics
+  page.tsx          # Home: hero, How we work, Our products, Work with us, Company, Contact
+  lurnialp/page.tsx # lurniALP product page (copy from lurnialp-web's marketing copy)
   company.ts        # Company and lurniALP facts used across the site
   robots.ts, sitemap.ts
-  og/route.tsx      # OG image generator (regenerate public/og.png via scripts/generate-og.mjs)
-  globals.css       # Tailwind v4 theme tokens + base styles
+  favicon.ico, icon.svg, apple-icon.png
+  globals.css       # Design tokens (Paper + Ink) and all styles
   components/
-    Nav.tsx         # Fixed nav with scroll-activated backdrop blur ('use client')
+    Nav.tsx, Footer.tsx
+    Fold.tsx        # The Nozaklabs mark, rendered still on the server
+    Motion.tsx      # Starts site-motion.ts after hydration and on route change ('use client')
+    site-motion.ts       # All motion: fold animation, scroll-scrubbed line work, reveals
+lib/
+  fold.ts           # Geometry and SVG markup of the mark
 public/
   og.png
-  lurnialp/         # lurniALP logo and buddy art, copied from lurnialp-web/public
+  lurnialp/         # lurniALP logo, buddy art and night scene, copied from lurnialp-web/public
 ```
 
 ---
