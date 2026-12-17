@@ -80,7 +80,7 @@ h3{font-size:1.2rem;line-height:1.3;font-stretch:108%}
 .hero{position:relative}
 .hero-grid{display:grid;gap:12px;padding-top:24px;padding-bottom:40px}
 .hero-fig{order:-1;height:310px;position:relative;touch-action:pan-y;cursor:pointer}
-.hero-fig svg{display:block;width:100%;height:calc(100% - 26px);overflow:visible}
+.hero-fig svg{display:block;width:100%;height:100%;overflow:visible}
 .hero-fig text{font:400 5.6px var(--mono);fill:var(--text);stroke:none}
 .figcap{font:400 12px/26px var(--mono);color:var(--muted);text-align:center;white-space:nowrap}
 /* the Fold mark: outline draws, flaps fold, light runs along the strip */
@@ -93,7 +93,7 @@ h3{font-size:1.2rem;line-height:1.3;font-stretch:108%}
 .hero .lede{margin:18px 0 26px}
 .g-guides{animation:fade 1s ease backwards}
 .g-guides .dr{stroke-dasharray:1;animation:draw 1.6s cubic-bezier(.6,0,.3,1) backwards}
-.g-ticks{transform-box:fill-box;transform-origin:center;animation:spin 90s linear infinite}
+.g-ticks{shape-rendering:geometricPrecision}
 .g-dims{animation:fade .6s 2.2s ease backwards}
 .cross{opacity:0;transition:opacity .2s}
 .live .cross{opacity:1}
@@ -307,3 +307,6 @@ input:focus,select:focus,textarea:focus{outline:0;border-color:var(--accent)}
 .g-guides{fill:none;stroke:rgb(var(--ln));stroke-width:.5}
 .g-dims path{fill:none;stroke:rgb(var(--ln));stroke-width:.5}
 .cross{stroke:var(--accent);stroke-width:.5}
+
+/* The quarter turn N to Z is a composited transform on the whole mark: smooth, no re-rasterising jitter. */
+svg[data-turn]{transform-origin:50% 50%;will-change:transform;backface-visibility:hidden}
