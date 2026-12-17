@@ -30,7 +30,6 @@ export default function Nav() {
           {[
             { label: 'lurniALP', href: '#lurnialp' },
             { label: 'Work with us', href: '#partner' },
-            { label: 'Work', href: '#work', wide: true },
             { label: 'Company', href: '#company', wide: true },
             { label: 'Contact', href: '#contact' },
           ].map(({ label, href, wide }) => (

@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { COMPANY, LURNIALP } from "./company";
+import { COMPANY, CONTACT_FORM_ENDPOINT, LURNIALP } from "./company";
 
 const eyebrow =
   "font-mono text-xs uppercase tracking-widest text-[var(--color-text-dim)] mb-3";
@@ -62,7 +62,7 @@ const PARTNER_TRACKS = [
   {
     num: "03",
     title: "Product, automation and AI builds",
-    body: "The engineering behind lurniALP, available to your organisation: business and systems architecture, automation of manual operations, and production AI integration with hard spend caps and measurable output.",
+    body: "The engineering that builds and runs lurniALP, available to your organisation: product and systems design, automation of manual operations, and AI features built with hard spend caps and measurable output.",
   },
   {
     num: "04",
@@ -148,7 +148,7 @@ export default function Home() {
                 skill.
               </p>
 
-              <ul className="flex flex-wrap gap-2 mb-10" aria-label="Programmes">
+              <ul className="flex flex-wrap gap-2 mb-4" aria-label="Programmes">
                 {LURNI_TRACKS.map((t) => (
                   <li
                     key={t.name}
@@ -158,6 +158,9 @@ export default function Home() {
                   </li>
                 ))}
               </ul>
+              <p className="mb-10 text-sm text-[var(--color-lapis-mid)]">
+                More subjects coming.
+              </p>
 
               <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
                 <a
@@ -271,68 +274,20 @@ export default function Home() {
             ))}
           </div>
 
+          <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3">
           <a
             href="#contact"
-            className="mt-10 inline-flex items-center gap-2 rounded-md bg-[var(--color-accent)] px-5 py-3 text-sm font-medium text-black transition hover:bg-[var(--color-accent-dim)]"
+            className="inline-flex items-center gap-2 rounded-md bg-[var(--color-accent)] px-5 py-3 text-sm font-medium text-black transition hover:bg-[var(--color-accent-dim)]"
           >
             Start a conversation
             <span aria-hidden>{"\u2192"}</span>
           </a>
-        </div>
-      </section>
-
-      {/* ============ SELECTED WORK ============ */}
-      <section id="work" className="border-b border-[var(--color-border)]">
-        <div className="mx-auto max-w-6xl px-6 py-24 md:py-32">
-          <div className="mb-16">
-            <p className={eyebrow}>Selected work</p>
-            <h2 className={h2}>What shipped looks like.</h2>
-          </div>
-
-          <CaseStudy
-            meta={[
-              ["Domain", "Operations · Publishing"],
-              ["Timeline", "3 days to first version"],
-              ["Stack", "Python · Pandas · Streamlit"],
-            ]}
-            title="Cost Estimation Dashboard"
-            body="Replaced a six-person, two-month manual estimation process at a major Egyptian publishing group with a single tool driven by anyone on the team. Three days to the first working version, plus two days of team training."
-            stats={[
-              ["People on the process", "6 \u2192 1"],
-              ["Cycle time", "2 mo \u2192 minutes"],
-              ["Build time", "3 days"],
-            ]}
-            note={<>Client name withheld under NDA. Additional case studies on request.</>}
-          />
-
-          <div className="mt-6">
-            <CaseStudy
-              meta={[
-                ["Domain", "Developer Tooling · AI"],
-                ["Cadence", "Ongoing · 2\u00d7 / week"],
-                ["Stack", "Python · Haiku 4.5 · GitHub Actions · Notion"],
-              ]}
-              title="AI Agent Radar"
-              body="An autonomous intelligence layer that monitors seven tech sources twice weekly: Hacker News, Product Hunt, GitHub Trending, TLDR AI, Ben's Bites, Reddit and the Pega Community. Claude Haiku scores each item against active project context and delivers a ranked digest to Notion and GitHub. No manual filtering, just signal."
-              stats={[
-                ["Sources monitored", "7"],
-                ["Items scored / run", "45+"],
-                ["API cost", "~$1 / mo"],
-              ]}
-              note={
-                <>
-                  Open source ·{" "}
-                  <a
-                    href="https://github.com/nozaklabs/ai-radar-agent"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={link}
-                  >
-                    github.com/nozaklabs/ai-radar-agent
-                  </a>
-                </>
-              }
-            />
+          <p className="text-xs font-mono text-[var(--color-text-dim)]">
+            Partnerships, schools and educators:{" "}
+            <a href={`mailto:${COMPANY.partnersEmail}`} className={link}>
+              {COMPANY.partnersEmail}
+            </a>
+          </p>
           </div>
         </div>
       </section>
@@ -344,10 +299,9 @@ export default function Home() {
             <p className={eyebrow}>The company</p>
             <h2 className={`${h2} mb-4`}>A registered Egyptian company.</h2>
             <p className="text-[var(--color-text-muted)] leading-relaxed">
-              Nozaklabs LLC was founded in 2026 in Giza and is managed by Noha
-              Zakaria and Mohamed (Zak) Zakaria. We design, build and run
-              lurniALP ourselves, and take on a small number of partner
-              projects alongside it.
+              Nozaklabs LLC was founded in 2026 in Giza. lurniALP is our first
+              product: we design it, build it and run it ourselves, and we
+              are open to working with partners who share that standard.
             </p>
           </div>
           <dl className="border border-[var(--color-border)] divide-y divide-[var(--color-border)] text-sm">
@@ -385,7 +339,7 @@ export default function Home() {
           </div>
 
           <form
-            action="https://formspree.io/f/mlgvwzow"
+            action={CONTACT_FORM_ENDPOINT}
             method="POST"
             className="space-y-5"
           >
@@ -504,6 +458,12 @@ export default function Home() {
             </a>
           </p>
           <p className="mt-3 text-xs text-[var(--color-text-dim)] font-mono">
+            Partnerships, schools and educators:{" "}
+            <a href={`mailto:${COMPANY.partnersEmail}`} className={link}>
+              {COMPANY.partnersEmail}
+            </a>
+          </p>
+          <p className="mt-3 text-xs text-[var(--color-text-dim)] font-mono">
             A question about a child&apos;s lurniALP account?{" "}
             <a href={`mailto:${LURNIALP.supportEmail}`} className={link}>
               {LURNIALP.supportEmail}
@@ -533,7 +493,6 @@ export default function Home() {
           <div className="flex gap-6 font-mono text-xs text-[var(--color-text-dim)]">
             {[
               { label: "lurniALP", href: LURNIALP.url, aria: "lurniALP website" },
-              { label: "GitHub", href: "https://github.com/nozaklabs", aria: "Nozaklabs on GitHub" },
               {
                 label: "LinkedIn",
                 href: "https://www.linkedin.com/company/nozaklabs/",
@@ -558,49 +517,3 @@ export default function Home() {
   );
 }
 
-function CaseStudy({
-  meta,
-  title,
-  body,
-  stats,
-  note,
-}: {
-  meta: [string, string][];
-  title: string;
-  body: string;
-  stats: [string, string][];
-  note: React.ReactNode;
-}) {
-  return (
-    <div className="border border-[var(--color-border)] bg-[var(--color-bg-elevated)]">
-      <div className="grid grid-cols-1 md:grid-cols-3 border-b border-[var(--color-border)] divide-y md:divide-y-0 md:divide-x divide-[var(--color-border)]">
-        {meta.map(([k, v]) => (
-          <div key={k} className="p-6">
-            <p className="font-mono text-xs text-[var(--color-text-dim)] mb-2">{k}</p>
-            <p className={`text-sm ${k === "Stack" ? "font-mono" : ""}`}>{v}</p>
-          </div>
-        ))}
-      </div>
-
-      <div className="p-8 md:p-10">
-        <h3 className="font-[family-name:var(--font-display)] text-2xl md:text-3xl font-medium mb-4">
-          {title}
-        </h3>
-        <p className="text-[var(--color-text-muted)] leading-relaxed mb-6">{body}</p>
-
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-px bg-[var(--color-border)] border border-[var(--color-border)]">
-          {stats.map(([k, v]) => (
-            <div key={k} className="bg-[var(--color-bg)] p-5">
-              <p className="font-mono text-xs text-[var(--color-text-dim)] mb-1">{k}</p>
-              <p className="font-[family-name:var(--font-display)] text-2xl font-medium text-[var(--color-accent)]">
-                {v}
-              </p>
-            </div>
-          ))}
-        </div>
-
-        <p className="mt-6 text-xs text-[var(--color-text-dim)] font-mono">{note}</p>
-      </div>
-    </div>
-  );
-}

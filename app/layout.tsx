@@ -60,6 +60,11 @@ const ORG_JSON_LD = {
   url: COMPANY.url,
   logo: `${COMPANY.url}/og.png`,
   email: COMPANY.email,
+  contactPoint: [
+    { "@type": "ContactPoint", contactType: "general enquiries", email: COMPANY.email },
+    { "@type": "ContactPoint", contactType: "partnerships", email: COMPANY.partnersEmail },
+    { "@type": "ContactPoint", contactType: "lurniALP parent support", email: LURNIALP.supportEmail },
+  ],
   taxID: COMPANY.taxRegistrationNo,
   address: {
     "@type": "PostalAddress",
@@ -69,10 +74,7 @@ const ORG_JSON_LD = {
     addressCountry: "EG",
   },
   brand: { "@type": "Brand", name: LURNIALP.name, url: LURNIALP.url },
-  sameAs: [
-    "https://www.linkedin.com/company/nozaklabs/",
-    "https://github.com/nozaklabs",
-  ],
+  sameAs: ["https://www.linkedin.com/company/nozaklabs/"],
 };
 
 export default function RootLayout({

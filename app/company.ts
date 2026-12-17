@@ -9,7 +9,9 @@ export const COMPANY = {
   legalNameAr: "نوزاكلابز لتدريب الموارد البشرية (ذات مسئولية محدودة)",
   taxRegistrationNo: "101-453-841",
   addressEn: "440 Hadayek El Mohandessin Compound, Sheikh Zayed, Giza, Egypt",
-  email: "noha@nozaklabs.com",
+  // Role aliases only: no personal address is published (owner, 2026-12-17).
+  email: "hello@nozaklabs.com",
+  partnersEmail: "partners@nozaklabs.com",
   url: "https://www.nozaklabs.com",
 } as const;
 
@@ -18,3 +20,11 @@ export const LURNIALP = {
   url: "https://lurnialp.com",
   supportEmail: "cs@lurnialp.com",
 } as const;
+
+// Contact form endpoint (Formspree). The address that receives submissions
+// is set in the Formspree dashboard for this form, not here; it should be
+// hello@nozaklabs.com. Override the endpoint per environment with
+// NEXT_PUBLIC_CONTACT_FORM_ENDPOINT (e.g. to point at a different form).
+export const CONTACT_FORM_ENDPOINT =
+  process.env.NEXT_PUBLIC_CONTACT_FORM_ENDPOINT ||
+  "https://formspree.io/f/mlgvwzow";

@@ -48,7 +48,7 @@ npm run lint    # ESLint
 ```
 app/
   layout.tsx        # Root layout — fonts, metadata, Nav, Analytics
-  page.tsx          # Single-page site (Hero, lurniALP, Work with us, Work, Company, Contact, Footer)
+  page.tsx          # Single-page site (Hero, lurniALP, Work with us, Company, Contact, Footer)
   company.ts        # Company and lurniALP facts used across the site
   robots.ts, sitemap.ts
   og/route.tsx      # OG image generator (regenerate public/og.png via scripts/generate-og.mjs)
