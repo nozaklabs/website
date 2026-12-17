@@ -81,7 +81,7 @@ export function foldMarkup({ id, mono, guides, light }: FoldMarkupOptions): stri
       `<g stroke-dasharray="2 2" opacity=".6"><rect width="${W}" height="${f(H)}"/><path d="M${P([e1, e2])}M${P([e3, e4])}M${f(w / 2)} ${f(H + 8)}L${P([g.M1, g.M2])} ${f(W - w / 2)} -8"/></g></g>` +
       `<g class="g-dims"><path d="M0 ${f(H + 13)}H${w}M0 ${f(H + 10)}v6M${w} ${f(H + 10)}v6M${W + 13} 0V${f(H)}M${W + 10} 0h6M${W + 10} ${f(H)}h6"/>` +
       `<text x="${w / 2}" y="${f(H + 24)}" text-anchor="middle">w ${w}</text><text x="${W + 18}" y="${f(H / 2)}">H ${Math.round(H)}</text><text x="${w + 5}" y="${f(g.a + 12)}">${FOLD.th}°</text>` +
-      `<text class="frd" x="-30" y="-20">fold 100%</text><text class="frz" x="-30" y="-12">reads N</text></g>` +
+      `<text class="frd" x="-30" y="-20">fold 100%</text></g>` +
       `<g class="cross"><line class="chx" y1="-40" y2="${f(H + 40)}"/><line class="chy" x1="-40" x2="${W + 40}"/></g>`;
   }
   h +=

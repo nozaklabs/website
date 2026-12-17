@@ -307,4 +307,3 @@ input:focus,select:focus,textarea:focus{outline:0;border-color:var(--accent)}
 .g-guides{fill:none;stroke:rgb(var(--ln));stroke-width:.5}
 .g-dims path{fill:none;stroke:rgb(var(--ln));stroke-width:.5}
 .cross{stroke:var(--accent);stroke-width:.5}
-.frz{fill:var(--accent)!important}
