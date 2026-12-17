@@ -1,10 +1,13 @@
-# NoZak Labs — nozaklabs.com
+# Nozaklabs — nozaklabs.com
 
 **Live at https://nozaklabs.com**
 
-Marketing and portfolio site for NoZak Labs, Noha Zakaria's solo engineering consultancy
-based in Cairo. Services: automation engineering, AI integration, systems architecture,
-and Pega case lifecycle development.
+Company site for Nozaklabs LLC (Sheikh Zayed, Giza), the company behind lurniALP
+(https://lurnialp.com). Presents lurniALP as its product and invites partners: schools,
+educators, software/automation/AI builds, and training.
+
+Company facts live in `app/company.ts`. Only the tax registration no. is published;
+never add the commercial register no. (owner ruling, 2026-12-16).
 
 <!-- TODO: Update the GitHub repo "About" field to point to https://nozaklabs.com (currently shows the Vercel preview URL). Edit it at https://github.com/nozaklabs/website → ⚙ → "About". -->
 
@@ -45,12 +48,16 @@ npm run lint    # ESLint
 ```
 app/
   layout.tsx        # Root layout — fonts, metadata, Nav, Analytics
-  page.tsx          # Single-page site (Hero, Capabilities, Work, Contact, Footer)
+  page.tsx          # Single-page site (Hero, lurniALP, Work with us, Work, Company, Contact, Footer)
+  company.ts        # Company and lurniALP facts used across the site
+  robots.ts, sitemap.ts
+  og/route.tsx      # OG image generator (regenerate public/og.png via scripts/generate-og.mjs)
   globals.css       # Tailwind v4 theme tokens + base styles
   components/
     Nav.tsx         # Fixed nav with scroll-activated backdrop blur ('use client')
 public/
-  # Static assets
+  og.png
+  lurnialp/         # lurniALP logo and buddy art, copied from lurnialp-web/public
 ```
 
 ---

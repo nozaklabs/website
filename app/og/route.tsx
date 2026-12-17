@@ -23,7 +23,7 @@ export async function GET() {
       >
         {/* Eyebrow — top-left */}
         <div style={{ display: 'flex', color: '#6b6b6b', fontSize: 24 }}>
-          NoZak Labs · Cairo
+          Nozaklabs · Sheikh Zayed, Giza
         </div>
 
         {/* Primary content — vertically centered by space-between */}
@@ -39,7 +39,7 @@ export async function GET() {
               letterSpacing: '-0.02em',
             }}
           >
-            <span>Operational systems,</span>
+            <span>Learning products,</span>
             <span>engineered.</span>
           </div>
           <div
@@ -50,7 +50,7 @@ export async function GET() {
               marginTop: 32,
             }}
           >
-            Automation · AI integration · Pega
+            The company behind lurniALP
           </div>
         </div>
 

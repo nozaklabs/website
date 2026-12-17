@@ -21,21 +21,25 @@ export default function Nav() {
     >
       <div className="mx-auto max-w-6xl px-6 h-14 flex items-center justify-between">
         <a
-          href="#"
+          href="#top"
           className="font-[family-name:var(--font-display)] text-sm font-medium tracking-tight"
         >
-          NoZak Labs
+          Nozaklabs
         </a>
-        <nav className="flex items-center gap-6">
+        <nav aria-label="Sections" className="flex items-center gap-4 sm:gap-6">
           {[
-            { label: 'Capabilities', href: '#capabilities' },
-            { label: 'Work', href: '#work' },
+            { label: 'lurniALP', href: '#lurnialp' },
+            { label: 'Work with us', href: '#partner' },
+            { label: 'Work', href: '#work', wide: true },
+            { label: 'Company', href: '#company', wide: true },
             { label: 'Contact', href: '#contact' },
-          ].map(({ label, href }) => (
+          ].map(({ label, href, wide }) => (
             <a
               key={href}
               href={href}
-              className="font-mono text-xs text-[var(--color-text-dim)] hover:text-[var(--color-text)] transition"
+              className={`font-mono text-xs text-[var(--color-text-dim)] hover:text-[var(--color-text)] transition ${
+                wide ? 'hidden md:inline' : ''
+              }`}
             >
               {label}
             </a>

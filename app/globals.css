@@ -12,6 +12,16 @@
   --color-accent: #10b981;
   --color-accent-dim: #059669;
 
+  /* lurniALP night palette ("Lapis and carnelian", lurnialp-web globals.css
+     .theme-night), used only inside the lurniALP product section. */
+  --color-lapis-950: #08123F;
+  --color-lapis-900: #0B1647;
+  --color-lapis-line: #24367E;
+  --color-lapis-hi: #F8F1DE;
+  --color-lapis-mid: #BCC7EC;
+  --color-gold: #F7CB62;
+  --color-paper: #FFFCF4;
+
   /* Typography */
   --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
   --font-display: var(--font-space-grotesk), system-ui, sans-serif;
@@ -46,4 +56,8 @@ body {
 *:focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: 2px;
+}
+/* Keep anchored sections clear of the fixed nav */
+section[id] {
+  scroll-margin-top: 3.5rem;
 }
