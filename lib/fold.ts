@@ -74,15 +74,9 @@ export function foldMarkup({ id, mono, guides, light }: FoldMarkupOptions): stri
     `<linearGradient id="${id}b" x1="0" y1="1" x2="0" y2="0">${stop(0, "msh", 0.42)}${stop(1, "msh", 0)}</linearGradient>` +
     `<clipPath id="${id}c"><polygon points="${P(g.s1)}"/><polygon points="${P(g.s2)}"/><polygon points="${P(g.diag)}"/></clipPath></defs>`;
   if (guides) {
-    const ex = (p: Pt, q: Pt, k: number): Pt => [p[0] + (p[0] - q[0]) * k, p[1] + (p[1] - q[1]) * k];
-    const e1 = ex(g.A, g.B, 1.3), e2 = ex(g.B, g.A, 1.3), e3 = ex(g.A2, g.B2, 1.3), e4 = ex(g.B2, g.A2, 1.3);
     h +=
       `<g class="g-guides"><circle class="g-ticks" cx="${f(W / 2)}" cy="${f(H / 2)}" r="80" stroke-width="3" stroke-dasharray=".5 5.085" opacity=".5"/>` +
-      `<g stroke-dasharray="2 2" opacity=".6"><rect width="${W}" height="${f(H)}"/><path d="M${P([e1, e2])}M${P([e3, e4])}M${f(w / 2)} ${f(H + 8)}L${P([g.M1, g.M2])} ${f(W - w / 2)} -8"/></g></g>` +
-      `<g class="g-dims"><path d="M0 ${f(H + 13)}H${w}M0 ${f(H + 10)}v6M${w} ${f(H + 10)}v6M${W + 13} 0V${f(H)}M${W + 10} 0h6M${W + 10} ${f(H)}h6"/>` +
-      `<text x="${w / 2}" y="${f(H + 24)}" text-anchor="middle">w ${w}</text><text x="${W + 18}" y="${f(H / 2)}">H ${Math.round(H)}</text><text x="${w + 5}" y="${f(g.a + 12)}">${FOLD.th}°</text>` +
-      `<text class="frd" x="-30" y="-20">fold 100%</text><text class="frz" x="-30" y="-12">reads N</text></g>` +
-      `<g class="cross"><line class="chx" y1="-40" y2="${f(H + 40)}"/><line class="chy" x1="-40" x2="${W + 40}"/></g>`;
+      `</g>`;
   }
   h +=
     `<g class="ft"><g class="fo" fill="none" style="stroke:var(--text);opacity:0" stroke-width=".8" stroke-linejoin="round"><polygon pathLength="1" points="${P(g.s1)}"/><polygon pathLength="1" points="${P(g.diag)}"/><polygon pathLength="1" points="${P(g.s2)}"/></g>` +
