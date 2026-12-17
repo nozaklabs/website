@@ -176,7 +176,8 @@ export function initMotion(): () => void {
   });
   const brand = document.querySelector<HTMLElement>(".brand");
   const brandFold = brand ? folds.get(brand.querySelector("svg") as SVGSVGElement) : undefined;
-  brand?.addEventListener("pointerenter", () => brandFold?.play(1.7), on);
+  brandFold?.play();
+  brand?.addEventListener("pointerenter", () => brandFold?.play(), on);
 
   const heroFig = document.getElementById("heroFig");
   const heroSvg = heroFig?.querySelector<SVGSVGElement>("svg[data-fold]") ?? null;

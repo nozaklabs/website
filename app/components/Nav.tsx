@@ -10,7 +10,7 @@ export default function Nav() {
     <header className="nav">
       <div className="wrap">
         <Link className="brand" href="/" aria-label="Nozaklabs home">
-          <Fold id="nav" className="mk" />
+          <Fold id="nav" className="mk" turn />
           Nozaklabs
         </Link>
         <nav aria-label="Site">
