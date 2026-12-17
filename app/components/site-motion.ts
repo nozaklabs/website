@@ -325,11 +325,6 @@ export function initMotion(): () => void {
         if (inner) pw.push([inner, (r.top + r.height / 2 - vh / 2) * parseFloat(el.dataset.speed ?? "0")]);
       }
     }
-    if (heroFig && heroFold) {
-      const hr = heroFig.getBoundingClientRect();
-      // Fold back only once the page is actually scrolled; at the top the mark is always whole.
-      heroFold.scroll(reduced ? 0 : clamp((window.scrollY - 40) / (hr.height * 0.9)));
-    }
     for (const [el, p] of w) el.style.setProperty("--p", p.toFixed(3));
     for (const [el, y] of pw) el.style.transform = `translate3d(0,${y.toFixed(1)}px,0) rotate(${(y * 0.08).toFixed(2)}deg)`;
   };
