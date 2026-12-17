@@ -83,7 +83,7 @@ class FoldAnim {
     if (this.fl) this.fl.style.opacity = k1 >= 1 && k2 >= 1 && st.ol <= 0 ? "1" : "0";
     if (this.rd) this.rd.textContent = `fold ${Math.round(clamp((k1 + k2) / 2) * 100)}%`;
     if (this.rz) this.rz.textContent = st.rot > 45 ? "reads Z" : "reads N";
-    this.ft?.setAttribute("transform", `rotate(${st.rot.toFixed(2)} ${(g.W / 2).toFixed(2)} ${(g.H / 2).toFixed(2)})`);
+    if (this.turn) this.svg.style.transform = st.rot > 0.01 ? `rotate(${st.rot.toFixed(3)}deg)` : "";
   }
 
   // After the fold: hold as N, quarter turn to Z, hold, turn back, repeat.
@@ -316,7 +316,8 @@ export function initMotion(): () => void {
     }
     if (heroFig && heroFold) {
       const hr = heroFig.getBoundingClientRect();
-      heroFold.scroll(reduced ? 0 : clamp(-(hr.top - 70) / (hr.height * 0.8)));
+      // Fold back only once the page is actually scrolled; at the top the mark is always whole.
+      heroFold.scroll(reduced ? 0 : clamp((window.scrollY - 40) / (hr.height * 0.9)));
     }
     for (const [el, p] of w) el.style.setProperty("--p", p.toFixed(3));
     for (const [el, y] of pw) el.style.transform = `translate3d(0,${y.toFixed(1)}px,0) rotate(${(y * 0.08).toFixed(2)}deg)`;

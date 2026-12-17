@@ -117,7 +117,6 @@ export default function Home() {
               turn
               label="Construction drawing of the Nozaklabs mark: one strip folded twice"
             />
-            <p className="figcap">Fig. 1  One strip, two folds. N turns to Z.</p>
           </div>
         </div>
       </section>
@@ -158,12 +157,6 @@ export default function Home() {
                 <p>lurniALP starts with a diagnostic, then builds a monthly skills programme around it.</p>
                 <span className="go">Open the lurniALP page<i /></span>
               </Link>
-              <div className="pnext">
-                <svg aria-hidden="true">
-                  <rect x="1" y="1" style={{ width: "calc(100% - 2px)", height: "calc(100% - 2px)" }} />
-                </svg>
-                More subjects coming.
-              </div>
             </div>
           </div>
         </div>
