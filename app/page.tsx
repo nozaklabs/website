@@ -263,7 +263,7 @@ export default function Home() {
                   <option value="">Select one</option>
                   <option value="lurnialp-school">lurniALP for a school or learning centre</option>
                   <option value="content">Content or curriculum collaboration</option>
-                  <option value="build">Software, automation or AI build</option>
+                  <option value="build">Learning technology or AI for training</option>
                   <option value="training">Training or a workshop</option>
                   <option value="other">Something else</option>
                 </select>
