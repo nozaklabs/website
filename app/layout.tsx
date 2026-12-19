@@ -23,7 +23,7 @@ const plexMono = IBM_Plex_Mono({
 
 const TITLE = "Nozaklabs — the company behind lurniALP";
 const DESCRIPTION =
-  "Nozaklabs designs, builds and runs learning products, starting with lurniALP, and partners with schools, educators and organisations on software, automation and AI.";
+  "Nozaklabs designs, builds and runs learning products, starting with lurniALP, and delivers training solutions for both students and educators, backed by deep expertise in learning technology and AI.";
 
 export const metadata: Metadata = {
   title: TITLE,
