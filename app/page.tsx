@@ -100,8 +100,8 @@ export default function Home() {
             <p className="tabline">{COMPANY.legalNameEn} / Sheet 1 of 6</p>
             <h1 className="plot">Learning products, engineered.</h1>
             <p className="lede">
-              Nozaklabs designs, builds and runs learning products, and partners with schools, educators and
-              organisations that need software, automation or AI built properly.
+              Nozaklabs designs, builds and runs learning products, and delivers training solutions for both
+              students and educators, backed by deep expertise in learning technology and AI.
             </p>
             <div className="btns">
               <a className="btn btn-1" href="#products">Our products</a>
